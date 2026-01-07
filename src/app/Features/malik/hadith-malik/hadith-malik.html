@@ -1,0 +1,250 @@
+<div dir="rtl" class="min-h-screen bg-gradient-to-br from-purple-50 via-violet-50 to-fuchsia-50 py-8 relative overflow-hidden">
+  <div class="absolute inset-0 overflow-hidden">
+    <div class="absolute -top-40 -right-40 w-80 h-80 bg-gradient-to-r from-purple-200 to-violet-100 rounded-full blur-3xl opacity-60 animate-pulse"></div>
+    <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-gradient-to-r from-violet-200 to-fuchsia-100 rounded-full blur-3xl opacity-50 animate-pulse delay-1000"></div>
+    <div class="absolute top-1/2 left-1/4 w-64 h-64 bg-gradient-to-r from-fuchsia-200 to-pink-100 rounded-full blur-3xl opacity-40 animate-pulse delay-500"></div>
+  </div>
+
+  <div class="max-w-6xl mx-auto px-4 relative z-10">
+    
+    <div class="text-center mb-12">
+      <div class="flex justify-center items-center gap-6 mb-8">
+        <div class="relative">
+          <div class="text-6xl text-purple-500 animate-float">📜</div>
+          <div class="absolute inset-0 text-6xl text-purple-300 animate-ping-slow opacity-40">📜</div>
+        </div>
+        <div class="relative">
+          <div class="absolute -inset-4 bg-gradient-to-r from-purple-400 to-violet-300 rounded-2xl blur-lg opacity-20"></div>
+          <div class="relative">
+            <h1 class="text-4xl md:text-5xl font-bold text-purple-700 arabic-title mb-3">
+              {{ ChapterWithHadiths?.bookArabicTitle || 'موطأ الإمام مالك' }}
+            </h1>
+            <p class="text-2xl text-violet-600 english-font font-light">
+              {{ ChapterWithHadiths?.bookEnglishTitle || 'Muwatta Malik' }}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chapter Info -->
+      <div class="relative max-w-2xl mx-auto mb-8">
+        <div class="absolute -inset-4 bg-gradient-to-r from-purple-400 to-violet-400 rounded-3xl blur-2xl opacity-20"></div>
+        <div class="relative bg-white/80 backdrop-blur-xl rounded-3xl p-6 border border-purple-200 shadow-lg">
+          <h2 class="text-3xl font-bold text-purple-700 arabic-title mb-3">
+            {{ ChapterWithHadiths?.chapterArabic || 'الباب' }}
+          </h2>
+          <p class="text-xl text-violet-600 english-font italic">
+            {{ ChapterWithHadiths?.chapterEnglish || 'Chapter' }}
+          </p>
+          
+          <!-- Stats -->
+          <div class="flex justify-center gap-8 mt-4">
+            <div class="text-center">
+              <div class="text-2xl text-purple-600 font-bold">{{ ChapterWithHadiths?.totalHadiths || 0 }}</div>
+              <div class="text-sm text-purple-500 font-medium">إجمالي الأحاديث</div>
+            </div>
+            <div class="w-px bg-gradient-to-b from-transparent via-purple-400 to-transparent opacity-40"></div>
+            <div class="text-center">
+              <div class="text-2xl text-violet-600 font-bold">{{ ChapterWithHadiths?.hadiths?.data?.length || 0 }}</div>
+              <div class="text-sm text-violet-500 font-medium">عدد الأحاديث</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    @if (isLoading) {
+      <div class="fixed inset-0 bg-white/90 backdrop-blur-2xl z-50 flex items-center justify-center">
+        <div class="text-center">
+          <!-- Purple Spinner -->
+          <div class="relative mb-8">
+            <div class="w-28 h-28 border-4 border-purple-200 rounded-full animate-spin-slow"></div>
+            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-20 h-20 border-4 border-purple-400 border-t-transparent rounded-full animate-spin"></div>
+            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-5xl text-purple-500 animate-pulse">
+              ✨
+            </div>
+          </div>
+          
+          <!-- Loading Text -->
+          <h3 class="text-4xl font-bold text-purple-600 mb-4">جاري تحميل الأحاديث</h3>
+          <p class="text-violet-500 text-xl mb-6">موطأ الإمام مالك بن أنس</p>
+          
+          <!-- Progress Dots -->
+          <div class="flex justify-center gap-3 mt-6">
+            <div class="w-4 h-4 bg-purple-400 rounded-full animate-bounce"></div>
+            <div class="w-4 h-4 bg-violet-400 rounded-full animate-bounce" style="animation-delay: 0.1s"></div>
+            <div class="w-4 h-4 bg-fuchsia-400 rounded-full animate-bounce" style="animation-delay: 0.2s"></div>
+          </div>
+        </div>
+      </div>
+    }
+
+    @if (!isLoading) {
+      <div class="flex flex-col lg:flex-row justify-between items-center gap-4 mb-8">
+        
+        <div class="relative flex-1 max-w-xl">
+          <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+            <i class="fas fa-search text-purple-500 text-xl"></i>
+          </div>
+          <input 
+            type="text"
+            [(ngModel)]="searchTerm"
+            (input)="filterHadiths()"
+            placeholder="ابحث في نصوص الأحاديث..."
+            class="w-full bg-white/80 border border-purple-300 rounded-2xl py-4 pr-12 pl-4 text-gray-800 placeholder-purple-400 focus:outline-none focus:ring-2 focus:ring-purple-400 focus:border-transparent backdrop-blur-xl transition-all duration-300 english-font text-lg shadow-sm">
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+          
+          <!-- Back to Library Button -->
+          <button 
+            [routerLink]="'/Malik'"
+            class="inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-purple-600 to-violet-500 text-white rounded-2xl hover:from-purple-500 hover:to-violet-400 transition-all duration-300 font-bold text-lg border border-purple-500">
+            <i class="fas fa-arrow-right"></i>
+            العودة إلى المكتبة
+          </button>
+
+        </div>
+      </div>
+
+      @if (searchTerm) {
+        <div class="bg-purple-100 border border-purple-300 rounded-2xl p-4 mb-6 backdrop-blur-xl">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <i class="fas fa-filter text-purple-500 text-xl"></i>
+              <div>
+                <p class="text-purple-700 english-font font-semibold">
+                  عرض نتائج البحث عن: "{{ searchTerm }}"
+                </p>
+                <p class="text-purple-600 text-sm">
+                  تم العثور على {{ filteredHadiths.length }} حديث
+                </p>
+              </div>
+            </div>
+            <button 
+              (click)="clearSearch()"
+              class="flex items-center gap-2 px-4 py-2 bg-purple-500 hover:bg-purple-400 rounded-xl text-white transition-all duration-200 border border-purple-400">
+              <i class="fas fa-times"></i>
+              <span class="english-font">مسح</span>
+            </button>
+          </div>
+        </div>
+      }
+
+      <div class="space-y-6">
+        @for (hadith of filteredHadiths; track hadith.id; let i = $index) {
+          <div class="group relative">
+            <div class="absolute -inset-3 bg-gradient-to-r from-purple-200 to-violet-200 rounded-3xl blur-2xl opacity-40 opacity-60 transition-all duration-500"></div>
+            
+            <div class="relative bg-white/90 backdrop-blur-xl rounded-3xl p-6 border border-purple-200 shadow-lg transform transition-all duration-500 border-purple-300 shadow-xl">
+              
+              <div class="bg-gradient-to-r from-purple-50 to-violet-50 p-4 rounded-2xl border border-purple-200 mb-4">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                  <div class="flex items-center gap-4">
+                    <div class="relative">
+                      <div class="absolute -inset-2 bg-gradient-to-r from-purple-400 to-violet-300 rounded-full blur-md opacity-30"></div>
+                      <div class="relative w-14 h-14 bg-gradient-to-br from-purple-500 to-violet-400 rounded-2xl flex items-center justify-center text-white font-bold text-xl shadow-lg">
+                        {{ i + 1 }}
+                      </div>
+                    </div>
+                    <div>
+                      <div class="text-purple-700 font-bold text-xl">الحديث {{ hadith.idInBook || hadith.id }}</div>
+                      <div class="text-violet-600 text-sm font-mono">ID: {{ hadith.id }}</div>
+                    </div>
+                  </div>
+                  
+                  <button 
+                    (click)="toggleEnglish(hadith.id)"
+                    class="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-purple-500 to-violet-400 text-white rounded-xl hover:from-purple-400 hover:to-violet-300 transition-all duration-300 shadow-lg border border-purple-400">
+                    <i class="fas fa-language"></i>
+                    <span class="english-font">{{ showEnglish[hadith.id] ? 'إخفاء الترجمة' : 'عرض الترجمة' }}</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="mb-4">
+                <div class="bg-gradient-to-l from-purple-50 to-violet-50 rounded-2xl p-6 border border-purple-200 shadow-inner">
+                  <h3 class="text-2xl font-bold text-gray-800 arabic-title leading-loose text-justify">
+                    {{ hadith.arabic }}
+                  </h3>
+                </div>
+              </div>
+
+              @if (showEnglish[hadith.id]) {
+                <div class="border-t border-purple-200 pt-4 mt-4 animate-slide-down">
+                  
+                  @if (hadith.englishNarrator) {
+                    <div class="mb-4 bg-purple-50 rounded-2xl p-4 border border-purple-200">
+                      <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-gradient-to-br from-purple-500 to-violet-400 rounded-full flex items-center justify-center text-white text-sm shadow-md">
+                          <i class="fas fa-user"></i>
+                        </div>
+                        <p class="text-purple-700 english-font font-medium text-lg">
+                          {{ hadith.englishNarrator }}
+                        </p>
+                      </div>
+                    </div>
+                  }
+
+                  @if (hadith.englishText) {
+                    <div class="bg-gradient-to-l from-violet-50 to-fuchsia-50 rounded-2xl p-6 border border-violet-200">
+                      <p class="text-violet-700 english-font italic leading-relaxed text-lg text-justify">
+                        {{ hadith.englishText }}
+                      </p>
+                    </div>
+                  }
+
+                  @if (hadith.additionalInfo) {
+                    <div class="mt-4 bg-purple-100 rounded-xl p-3 border border-purple-200">
+                      <p class="text-purple-600 text-sm english-font text-center">
+                        {{ hadith.additionalInfo }}
+                      </p>
+                    </div>
+                  }
+                </div>
+              }
+            </div>
+          </div>
+        }
+
+        <div class="flex justify-center items-center gap-2 mt-6">
+          <button (click)="prevPage()" [disabled]="pageNumber === 1"
+            class="px-4 py-2 bg-purple-600 text-white rounded-lg disabled:opacity-50 hover:bg-purple-700 transition-colors duration-200">
+            السابق
+          </button>
+
+          <span class="px-4 py-2 bg-purple-700 text-white rounded-lg font-medium">
+            الصفحة {{ pageNumber }} من {{ totalPages }}
+          </span>
+
+          <button (click)="nextPage()" [disabled]="pageNumber === totalPages"
+            class="px-4 py-2 bg-purple-600 text-white rounded-lg disabled:opacity-50 hover:bg-purple-700 transition-colors duration-200">
+            التالي
+          </button>
+        </div>
+
+        @if (searchTerm && filteredHadiths.length === 0) {
+          <div class="text-center py-16 bg-white/80 rounded-3xl border border-purple-200 shadow-lg">
+            <i class="fas fa-search text-purple-400 text-6xl mb-4"></i>
+            <h3 class="text-2xl text-purple-600 mb-2">لم يتم العثور على نتائج</h3>
+            <p class="text-purple-500 text-lg mb-4">لا توجد أحاديث تطابق بحثك: "{{ searchTerm }}"</p>
+            <button 
+              (click)="clearSearch()"
+              class="px-6 py-2 bg-gradient-to-r from-purple-500 to-violet-400 hover:from-purple-400 hover:to-violet-300 rounded-xl text-white font-semibold transition-all duration-300 border border-purple-400 shadow-lg">
+              عرض كل الأحاديث
+            </button>
+          </div>
+        }
+      </div>
+
+      @if (!ChapterWithHadiths?.hadiths?.data?.length && !searchTerm) {
+        <div class="text-center py-20">
+          <div class="text-8xl text-purple-200 mb-6">📜</div>
+          <h3 class="text-3xl font-bold text-purple-600 mb-4">لا توجد أحاديث</h3>
+          <p class="text-purple-500 text-xl">لم يتم العثور على أحاديث لهذا الفصل</p>
+        </div>
+      }
+    }
+
+  </div>
+</div>

@@ -1,0 +1,151 @@
+<div dir="rtl" class="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-violet-50 py-8">
+  <div class="max-w-6xl mx-auto px-4">
+    
+    <div class="flex justify-between items-center mb-8 animate-fade-in">
+      <a [routerLink]="'/books'" 
+         class="flex items-center gap-2 px-6 py-3 bg-white/80 backdrop-blur-sm text-indigo-600 rounded-full hover:bg-indigo-50 transition-all duration-300 transform hover:scale-105 shadow-lg border border-indigo-200 font-bold">
+        <i class="fas fa-arrow-right"></i>
+        <span>العودة إلى المكتبة</span>
+      </a>
+
+      <div class="relative w-80">
+        <div class="relative">
+          <input 
+            type="text" 
+            [(ngModel)]="searchTerm"
+            (input)="onSearch()"
+            placeholder="ابحث في فصول الكتاب..."
+            class="w-full px-4 pr-12 py-3 bg-white/80 backdrop-blur-sm rounded-full border border-indigo-200 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-200 focus:outline-none transition-all duration-300 shadow-lg"
+          >
+          <div class="absolute left-3 top-1/2 transform -translate-y-1/2">
+            <i class="fas fa-search text-indigo-400"></i>
+          </div>
+          @if (searchTerm) {
+            <button 
+              (click)="clearSearch()"
+              class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-indigo-600 transition-colors duration-200"
+            >
+              <i class="fas fa-times"></i>
+            </button>
+          }
+        </div>
+        
+        @if (searchTerm) {
+          <div class="absolute top-full left-0 right-0 mt-2 bg-white/90 backdrop-blur-sm rounded-2xl shadow-lg p-4 border border-indigo-200 animate-fade-in z-10">
+            <div class="flex justify-between items-center text-sm">
+              <span class="text-indigo-600 font-bold">
+                {{ filteredChapters.length }} نتيجة بحث
+              </span>
+              <span class="text-gray-500">
+                "{{ searchTerm }}"
+              </span>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="text-center mb-12 animate-fade-in">
+      <div class="flex justify-center items-center gap-4 mb-6">
+        <div class="text-5xl text-indigo-600 animate-bounce-slow">📿</div>
+        <div>
+          <h1 class="text-4xl md:text-5xl font-bold text-indigo-800 arabic-title mb-2">
+            سنن الدارمي
+          </h1>
+          <p class="text-xl text-gray-600">Sunan al-Darimi</p>
+        </div>
+      </div>
+
+      <p class="text-lg text-gray-700 mb-8 max-w-2xl mx-auto leading-relaxed">
+        أحد كتب الحديث المهمة، تميز بجودة الترتيب وحسن التبويب ودقة الأسانيد
+      </p>
+      <div class="w-24 h-1.5 bg-gradient-to-r from-indigo-600 to-violet-500 mx-auto rounded-full animate-grow-width"></div>
+    </div>
+
+    <div class="flex justify-center mb-12">
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-4 w-fit mx-auto">
+        <div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-lg p-6 text-center transform hover:scale-105 transition duration-300 animate-fade-in-delay border border-indigo-200">
+          <div class="text-2xl text-indigo-600 mb-2 font-bold">{{ Chapter.length }}</div>
+          <div class="text-sm text-gray-600 font-medium">عدد الكتب</div>
+        </div>
+        <div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-lg p-6 text-center transform hover:scale-105 transition duration-300 animate-fade-in-delay-2 border border-violet-200">
+          <div class="text-2xl text-violet-600 mb-2 font-bold">
+            {{ getTotalHadiths() }}
+          </div>
+          <div class="text-sm text-gray-600 font-medium">إجمالي الأحاديث</div>
+        </div>
+        <div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-lg p-6 text-center transform hover:scale-105 transition duration-300 animate-fade-in-delay-4 border border-purple-200">
+          <div class="text-2xl text-purple-600 mb-2">📚</div>
+          <div class="text-sm text-gray-600 font-medium">من كتب الحديث</div>
+        </div>
+      </div>
+    </div>
+
+    @if (searchTerm && filteredChapters.length === 0) {
+      <div class="text-center py-12 animate-fade-in">
+        <div class="text-6xl text-gray-300 mb-4">🔍</div>
+        <h3 class="text-2xl text-gray-600 font-bold mb-2">لم يتم العثور على نتائج</h3>
+        <p class="text-gray-500 mb-6">لا توجد فصول تطابق بحثك "{{ searchTerm }}"</p>
+        <button 
+          (click)="clearSearch()"
+          class="px-6 py-3 bg-indigo-500 hover:bg-indigo-600 text-white rounded-full transition-all duration-300 transform hover:scale-105"
+        >
+          عرض جميع الفصول
+        </button>
+      </div>
+    }
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      @for (chapter of filteredChapters; track chapter.id; let i = $index) {
+        <div class="bg-white/90 backdrop-blur-sm rounded-2xl shadow-lg p-6 transform transition-all duration-300 hover:scale-105 hover:shadow-xl animate-pop-in border border-indigo-100"
+             [style.animation-delay]="(i * 0.1) + 's'">
+          
+          <div class="flex items-start justify-between mb-4">
+            <div class="flex-1">
+              <h3 class="text-xl font-bold text-indigo-800 arabic-title mb-2 leading-tight">
+                {{ chapter.arabic }}
+              </h3>
+              <p class="text-sm text-gray-600 english-font italic">
+                {{ chapter.english }}
+              </p>
+            </div>
+            <div class="flex flex-col items-center ml-4">
+              <div class="w-12 h-12 bg-gradient-to-br from-indigo-500 to-indigo-600 rounded-full flex items-center justify-center text-white font-bold text-sm shadow-lg">
+                {{ chapter.id }}
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between pt-4 border-t border-gray-100">
+            <div class="flex items-center gap-2 text-sm text-gray-600">
+              <i class="fas fa-book-open text-indigo-500"></i>
+              <span class="font-medium">{{ chapter.hadithsCount }} حديث</span>
+            </div>
+            <button [routerLink]="['/HadithDarimi',chapter.id]" class="flex items-center gap-2 px-4 py-2 bg-indigo-500 hover:bg-indigo-600 text-white rounded-full text-sm font-medium transition-all duration-300 transform hover:scale-105 hover:shadow-lg">
+              <span>عرض الأحاديث</span>
+              <i class="fas fa-arrow-left text-xs"></i>
+            </button>
+          </div>
+
+          <div class="mt-4">
+            <div class="w-full bg-gray-200 rounded-full h-2">
+              <div class="bg-gradient-to-r from-indigo-500 to-violet-500 h-2 rounded-full transition-all duration-1000"
+                   [style.width]="getProgressWidth(chapter.hadithsCount) + '%'"></div>
+            </div>
+          </div>
+
+        </div>
+      }
+    </div>
+
+    @if (Chapter.length === 0) {
+      <div class="flex justify-center items-center py-20">
+        <div class="text-center">
+          <div class="animate-spin rounded-full h-16 w-16 border-b-2 border-indigo-600 mx-auto mb-4"></div>
+          <p class="text-indigo-700 text-lg">جاري تحميل الفصول...</p>
+        </div>
+      </div>
+    }
+
+  </div>
+</div>

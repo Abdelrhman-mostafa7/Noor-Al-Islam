@@ -1,0 +1,163 @@
+<div dir="rtl" class="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-purple-50 p-4 md:p-6">
+
+  <div class="max-w-6xl mx-auto">
+    
+    <div class="text-center mb-8">
+      <h1 class="text-4xl md:text-5xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent mb-4">
+        تقويم الصلاة
+      </h1>
+      <p class="text-slate-600 text-lg">مواقيت الصلاة حسب التوقيت المحلي</p>
+    </div>
+
+    <div class="flex items-center justify-between mb-8 p-6 bg-white/80 backdrop-blur-xl rounded-3xl shadow-lg border border-white">
+      <button 
+        (click)="onMonthChange(-1)"
+        class="flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-slate-100 to-slate-200 text-slate-700 shadow-md hover:shadow-lg transition-all duration-300 hover:scale-105">
+        <span class="text-xl">‹</span>
+        <span class="font-semibold">الشهر السابق</span>
+      </button>
+
+      <div class="text-center">
+        <h2 class="text-3xl font-bold text-slate-800 drop-shadow-sm">
+          {{ getMonthName(selectedMonth()) }} {{ selectedYear() }}
+        </h2>
+        <p class="text-slate-500 mt-1">{{ selectedCity().arabicName }}, {{ selectedCity().country }}</p>
+      </div>
+
+      <button 
+        (click)="onMonthChange(1)"
+        class="flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-slate-100 to-slate-200 text-slate-700 shadow-md hover:shadow-lg transition-all duration-300 hover:scale-105">
+        <span class="font-semibold">الشهر التالي</span>
+        <span class="text-xl">›</span>
+      </button>
+    </div>
+
+    <div class="grid grid-cols-7 gap-3 mb-4 text-center font-semibold text-slate-700 bg-white/80 backdrop-blur-xl rounded-2xl p-4 shadow-lg border border-white">
+      <div class="p-3 rounded-xl bg-slate-100">الأحد</div>
+      <div class="p-3 rounded-xl bg-slate-100">الإثنين</div>
+      <div class="p-3 rounded-xl bg-slate-100">الثلاثاء</div>
+      <div class="p-3 rounded-xl bg-slate-100">الأربعاء</div>
+      <div class="p-3 rounded-xl bg-slate-100">الخميس</div>
+      <div class="p-3 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 text-white font-bold shadow-md">الجمعة</div>
+      <div class="p-3 rounded-xl bg-slate-100">السبت</div>
+    </div>
+
+    <div class="grid grid-cols-7 gap-3 mb-8">
+      @for (day of currentMonthPrayers(); track day.gregorianDate) {
+        <div 
+          (click)="onDaySelect(day)"
+          class="cursor-pointer p-4 rounded-2xl shadow-lg transition-all duration-300 hover:scale-105 relative text-center group"
+          
+          [ngClass]="{
+            'bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 text-white shadow-2xl transform scale-105 ring-4 ring-indigo-200':
+              isSelected(day),
+              
+            'bg-gradient-to-br from-emerald-400 to-teal-400 text-white font-bold shadow-xl ring-4 ring-emerald-200':
+              isToday(day.gregorianDate) && !isSelected(day),
+              
+            'bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 hover:border-slate-300':
+              !isSelected(day) && !isToday(day.gregorianDate)
+          }"
+        >
+
+          <div class="text-2xl font-bold mb-2 drop-shadow-sm">
+            {{ getDayNumber(day.gregorianDate) }}
+          </div>
+
+          <div class="text-sm opacity-90 mb-3 font-medium">
+            {{ getDayOfWeek(day.gregorianDate) }}
+          </div>
+
+          <div class="text-xs bg-black/10 rounded-full px-2 py-1 font-semibold">
+            {{ day.hijriDay.day }} {{ day.hijriDay.monthName }}
+          </div>
+
+          @if (isToday(day.gregorianDate) && !isSelected(day)) {
+            <div class="absolute -top-2 -right-2 bg-emerald-500 text-white text-xs px-2 py-1 rounded-full font-bold shadow-lg">
+              اليوم
+            </div>
+          }
+
+          @if (isSelected(day)) {
+            <div class="absolute -top-2 -right-2 bg-white text-indigo-600 text-xs px-2 py-1 rounded-full font-bold shadow-lg">
+              مختار
+            </div>
+          }
+
+          <div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+        </div>
+      }
+    </div>
+
+    @if (selectedDay()) {
+      <div class="p-8 bg-gradient-to-br from-white to-slate-50 rounded-3xl shadow-2xl border border-slate-200">
+        
+        <div class="text-center mb-8">
+          <h3 class="text-3xl font-bold text-slate-800 mb-2">
+            مواقيت الصلاة
+          </h3>
+          <div class="flex flex-col md:flex-row justify-center items-center gap-4 text-lg text-slate-600">
+            <span class="bg-gradient-to-r from-indigo-500 to-purple-500 text-white px-4 py-2 rounded-2xl font-semibold">
+              {{ getDayNumber(selectedDay()!.gregorianDate) }} {{ getMonthName(selectedMonth()) }} {{ selectedYear() }}
+            </span>
+            <span class="text-xl">-</span>
+            <span class="bg-gradient-to-r from-emerald-500 to-teal-500 text-white px-4 py-2 rounded-2xl font-semibold">
+              {{ selectedDay()!.hijriDay.day }} {{ selectedDay()!.hijriDay.monthName }} {{ selectedDay()!.hijriDay.year }} هـ
+            </span>
+          </div>
+          <p class="text-slate-500 mt-3">{{ selectedDay()!.weekday }} - {{ selectedCity().arabicName }}</p>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+          @for (entry of getPrayerEntries(selectedDay()!.prayerTiming); track entry.key) {
+            <div class="group relative">
+              <div class="absolute -inset-1 bg-gradient-to-r from-indigo-200 to-purple-200 rounded-2xl blur opacity-30 group-hover:opacity-50 transition-opacity duration-300"></div>
+              
+              <div class="relative p-6 rounded-2xl bg-gradient-to-br from-white to-slate-50 border border-slate-200 shadow-lg text-center transition-all duration-300 group-hover:shadow-xl group-hover:scale-105">
+                <div class="text-4xl mb-3 transform group-hover:scale-110 transition-transform duration-300">
+                  {{ entry.icon }}
+                </div>
+                <div class="text-lg font-bold text-slate-800 mb-2">{{ entry.name }}</div>
+                <div class="text-2xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
+                  {{ entry.value }}
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+
+        <div class="mt-8 p-6 bg-gradient-to-r from-slate-100 to-slate-200 rounded-2xl text-center">
+          <div class="flex flex-col md:flex-row justify-center items-center gap-6 text-slate-700">
+            <div class="flex items-center gap-2">
+              <span class="text-2xl">🕌</span>
+              <span class="font-semibold">{{ selectedCity().arabicName }}</span>
+            </div>
+            <div class="w-1 h-1 bg-slate-400 rounded-full hidden md:block"></div>
+            <div class="flex items-center gap-2">
+              <span class="text-2xl">⏰</span>
+              <span class="font-semibold">التوقيت المحلي</span>
+            </div>
+            <div class="w-1 h-1 bg-slate-400 rounded-full hidden md:block"></div>
+            <div class="flex items-center gap-2">
+              <span class="text-2xl">📅</span>
+              <span class="font-semibold">{{ selectedDay()!.weekday }}</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    }
+
+    @if (isLoading()) {
+      <div class="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50">
+        <div class="bg-white rounded-3xl p-8 shadow-2xl text-center">
+          <div class="animate-spin rounded-full h-16 w-16 border-b-2 border-indigo-600 mx-auto mb-4"></div>
+          <p class="text-slate-700 text-lg font-semibold">جاري تحميل مواقيت الصلاة...</p>
+          <p class="text-slate-500 mt-2">{{ selectedCity().arabicName }}, {{ selectedCity().country }}</p>
+        </div>
+      </div>
+    }
+
+  </div>
+
+</div>

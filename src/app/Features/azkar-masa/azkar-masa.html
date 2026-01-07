@@ -1,0 +1,159 @@
+<div dir="rtl" class="min-h-screen bg-gradient-to-br from-blue-50 to-purple-50 py-8">
+  <div class="max-w-6xl mx-auto px-4">
+
+    <div class="text-center mb-16 animate-fade-in">
+      <h1 class="text-5xl font-bold text-blue-800 mb-6">أذكار المساء</h1>
+      <p class="text-xl text-gray-700 mb-8 leading-relaxed animate-slide-up">
+        أنهِ يومك بذكر الله تعالى لتكون في حفظه ورعايته
+      </p>
+      <div class="w-24 h-1 bg-blue-600 mx-auto mb-8 animate-grow-width"></div>
+    </div>
+
+
+    <div class="flex justify-center gap-6">
+
+      <button [routerLink]="'/AzkarSabah'"
+        class="bg-green-600 text-white px-8 py-4 rounded-xl font-bold hover:bg-green-700 transition transform hover:scale-105 flex items-center gap-3 ">
+        <i class="fas fa-sun"></i>
+        أذكار الصباح
+      </button>
+
+
+      <button (click)="resetAllCounts()"
+        class="bg-gray-600 text-white px-8 py-4 rounded-xl font-bold hover:bg-gray-700 transition transform hover:scale-105 flex items-center gap-3">
+        <i class="fas fa-undo"></i>
+        إعادة التعيين
+      </button>
+    </div>
+
+
+
+    <div class="bg-white rounded-2xl shadow-xl p-8 mb-12 transform transition duration-500 animate-slide-up">
+
+
+      <div class="flex items-center justify-between mb-8 p-6 bg-blue-50 rounded-xl">
+        <div class="flex items-center gap-4">
+          <div class="text-4xl text-blue-600 animate-bounce-slow">🌙</div>
+          <div>
+            <h2 class="text-2xl font-bold text-blue-800">أذكار المساء</h2>
+            <p class="text-gray-600">احفظ نفسك بذكر الله قبل النوم</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-6">
+          <div class="text-center">
+            <div class="text-2xl text-blue-600 font-bold">{{ getCompletedCount() }}</div>
+            <div class="text-sm text-gray-600">مكتمل</div>
+          </div>
+          <div class="text-center">
+            <div class="text-2xl text-purple-600 font-bold">{{ getTotalCount() }}</div>
+            <div class="text-sm text-gray-600">الإجمالي</div>
+          </div>
+          <div class="text-center">
+            <div class="text-2xl text-amber-600 font-bold">{{ getBookmarkedCount() }}</div>
+            <div class="text-sm text-gray-600">المفضلة</div>
+          </div>
+        </div>
+      </div>
+
+
+
+
+      @if (!isLoading && !error && azkarList.length > 0) {
+      <div class="space-y-6">
+        @for (zekr of azkarList; track zekr.id; let i = $index) {
+        <div
+          class="bg-blue-50 rounded-xl p-6 border border-blue-100 transform transition duration-300 hover:shadow-lg animate-pop-in"
+          [style.animation-delay.ms]="i * 100">
+
+
+          <div class="mb-6">
+            <p class="text-lg text-gray-800 leading-8 text-justify font-medium">{{ zekr.zekr }}</p>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+
+
+            <div class="flex items-center gap-3">
+              <span
+                class="bg-blue-100 text-blue-700 px-4 py-2 rounded-full text-sm font-medium flex items-center gap-2">
+                <i class="fas fa-repeat text-xs"></i>
+                كرر {{ zekr.repeat }} مرة
+              </span>
+            </div>
+
+            <div class="flex items-center gap-3">
+
+              <div class="flex items-center gap-2 bg-white px-4 py-2 rounded-full border">
+                <button (click)="decrementCount(zekr)"
+                  class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center hover:bg-gray-200 transition hover:scale-110">
+                  <i class="fas fa-minus text-xs text-gray-600"></i>
+                </button>
+
+                <span class="text-blue-700 font-bold text-lg min-w-[60px] text-center">
+                  {{ getCurrentCount(zekr.id) }}/{{ zekr.repeat }}
+                </span>
+
+                <button (click)="incrementCount(zekr)"
+                  class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center hover:bg-gray-200 transition hover:scale-110">
+                  <i class="fas fa-plus text-xs text-gray-600"></i>
+                </button>
+              </div>
+
+
+              <button (click)="toggleBookmark(zekr.id)"
+                class="w-10 h-10 rounded-full bg-amber-100 flex items-center justify-center hover:bg-amber-200 transition hover:scale-110">
+                <i class="fas text-amber-600 text-lg" [class.fa-bookmark]="isBookmarked(zekr.id)"
+                  [class.fa-bookmark]="!isBookmarked(zekr.id)"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-3">
+            <div class="w-full bg-gray-200 rounded-full h-2">
+              <div class="bg-blue-600 h-2 rounded-full transition-all duration-500"
+                [style.width.%]="(getCurrentCount(zekr.id) / zekr.repeat) * 100"></div>
+            </div>
+          </div>
+
+
+          @if (zekr.bless) {
+          <div class="mt-4 bg-purple-50 border border-purple-200 rounded-lg p-4">
+            <p class="text-purple-700 text-sm leading-6 flex items-start gap-2">
+              <i class="fas fa-info-circle text-purple-500 mt-1"></i>
+              {{ zekr.bless }}
+            </p>
+          </div>
+          }
+
+        </div>
+        }
+      </div>
+
+
+      @if (isAllCompleted()) {
+      <div class="mt-8 text-center animate-fade-in">
+        <div class="bg-blue-100 border border-blue-200 rounded-xl p-6 inline-block">
+          <i class="fas fa-check-circle text-blue-600 text-3xl mb-3"></i>
+          <h3 class="text-blue-800 font-bold text-lg mb-2">مبارك! لقد أكملت أذكار المساء</h3>
+          <p class="text-blue-700 text-sm">أسأل الله أن يحفظك ويبارك في ليلتك</p>
+        </div>
+      </div>
+      }
+      }
+
+      <!-- Empty State -->
+      @if (!isLoading && !error && azkarList.length === 0) {
+      <div class="text-center py-12 animate-fade-in">
+        <i class="fas fa-moon text-gray-400 text-6xl mb-4"></i>
+        <h3 class="text-gray-600 text-xl mb-2">لا توجد أذكار مساء</h3>
+        <p class="text-gray-500">لم يتم العثور على أذكار المساء</p>
+      </div>
+      }
+    </div>
+
+
+
+
+  </div>
+</div>

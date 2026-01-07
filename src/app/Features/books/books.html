@@ -1,0 +1,241 @@
+<div dir="rtl" class="min-h-screen bg-gradient-to-br from-green-50 via-amber-50 to-emerald-50 py-8">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+
+    @if (isLoading) {
+    <div class="flex justify-center items-center min-h-96">
+      <div class="text-center">
+        <div class="animate-spin rounded-full h-16 w-16 border-b-2 border-green-600 mx-auto mb-4"></div>
+        <p class="text-green-700 text-lg">جاري تحميل بيانات الكتب...</p>
+      </div>
+    </div>
+    } @else {
+
+    <div class="text-center mb-12 animate-fade-in">
+      <div class="flex justify-center items-center gap-4 mb-6">
+        <h1 class="text-4xl md:text-5xl font-bold text-green-800 arabic-title">
+          {{ currentLanguage === 'arabic' ? 'كتب السنة النبوية' : 'Prophetic Hadith Books' }}
+        </h1>
+
+
+        <button (click)="toggleLanguage()"
+          class="flex items-center gap-2 px-4 py-2 bg-green-600 text-white rounded-full hover:bg-green-700 transition-all duration-300 transform hover:scale-105 shadow-lg">
+          <i class="fas fa-globe"></i>
+          <span class="font-bold">
+            {{ currentLanguage === 'arabic' ? 'English' : 'العربية' }}
+          </span>
+          <i class="fas fa-exchange-alt"></i>
+        </button>
+      </div>
+
+      <p class="text-xl text-gray-700 mb-8 leading-relaxed">
+        {{ currentLanguage === 'arabic' ? 'أصح كتب الحديث التسعة' : 'The Nine Authentic Hadith Books' }}
+      </p>
+      <div class="w-32 h-1.5 bg-gradient-to-r from-green-600 to-amber-500 mx-auto rounded-full animate-grow-width">
+      </div>
+    </div>
+
+
+    <div class="grid cursor-pointer grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+
+      @if (allBooksData.bukhari) {
+      <div [routerLink]="'/ElBukhari'"
+        class="bg-white/90 backdrop-blur-sm rounded-2xl shadow-lg p-6 transform transition-all duration-300 hover:scale-105 hover:shadow-xl animate-pop-in border border-blue-200">
+        <div class="flex items-center justify-between mb-4">
+          <div class="text-3xl text-blue-600">🕌</div>
+          <div class="text-xl font-bold text-blue-800 text-center flex-1 mx-2">
+            {{ getBookTitle(allBooksData.bukhari) }}
+          </div>
+        </div>
+        <p class="text-gray-600 text-sm mb-4 text-center">{{ getBookAuthor(allBooksData.bukhari) }}</p>
+        <div class="flex justify-between items-center text-sm">
+          <span class="text-blue-700 font-bold">{{ allBooksData.bukhari.totalHadiths }}
+            {{ currentLanguage === 'arabic' ? 'حديث' : 'Hadiths' }}
+          </span>
+          <span class="text-amber-600 font-bold">{{ allBooksData.bukhari.totalChapters }}
+            {{ currentLanguage === 'arabic' ? 'كتاب' : 'Chapters' }}
+          </span>
+        </div>
+      </div>
+      }
+
+
+      @if (allBooksData.muslim) {
+      <div [routerLink]="'/Muslim'"
+        class="bg-white/90 backdrop-blur-sm rounded-2xl shadow-lg p-6 transform transition-all duration-300 hover:scale-105 hover:shadow-xl animate-pop-in border border-purple-200">
+        <div class="flex items-center justify-between mb-4">
+          <div class="text-3xl text-purple-600">🌟</div>
+          <div class="text-xl font-bold text-purple-800 text-center flex-1 mx-2">
+            {{ getBookTitle(allBooksData.muslim) }}
+          </div>
+        </div>
+        <p class="text-gray-600 text-sm mb-4 text-center">{{ getBookAuthor(allBooksData.muslim) }}</p>
+        <div class="flex justify-between items-center text-sm">
+          <span class="text-purple-700 font-bold">{{ allBooksData.muslim.totalHadiths }}
+            {{ currentLanguage === 'arabic' ? 'حديث' : 'Hadiths' }}
+          </span>
+          <span class="text-amber-600 font-bold">{{ allBooksData.muslim.totalChapters }}
+            {{ currentLanguage === 'arabic' ? 'كتاب' : 'Chapters' }}
+          </span>
+        </div>
+      </div>
+      }
+
+
+      @if (allBooksData.abuDawud) {
+      <div [routerLink]="'/AbuDawud'"
+        class="bg-white/90 backdrop-blur-sm rounded-2xl shadow-lg p-6 transform transition-all duration-300 hover:scale-105 hover:shadow-xl animate-pop-in border border-green-200">
+        <div class="flex items-center justify-between mb-4">
+          <div class="text-3xl text-green-600">📖</div>
+          <div class="text-xl font-bold text-green-800 text-center flex-1 mx-2">
+            {{ getBookTitle(allBooksData.abuDawud) }}
+          </div>
+        </div>
+        <p class="text-gray-600 text-sm mb-4 text-center">{{ getBookAuthor(allBooksData.abuDawud) }}</p>
+        <div class="flex justify-between items-center text-sm">
+          <span class="text-green-700 font-bold">{{ allBooksData.abuDawud.totalHadiths }}
+            {{ currentLanguage === 'arabic' ? 'حديث' : 'Hadiths' }}
+          </span>
+          <span class="text-amber-600 font-bold">{{ allBooksData.abuDawud.totalChapters }}
+            {{ currentLanguage === 'arabic' ? 'كتاب' : 'Chapters' }}
+          </span>
+        </div>
+      </div>
+      }
+
+
+
+      @if (allBooksData.tirmidhi) {
+      <div [routerLink]="'/Tirmidhi'"
+        class="bg-white/90 backdrop-blur-sm rounded-2xl shadow-lg p-6 transform transition-all duration-300 hover:scale-105 hover:shadow-xl animate-pop-in border border-indigo-200">
+        <div class="flex items-center justify-between mb-4">
+          <div class="text-3xl text-indigo-600">✨</div>
+          <div class="text-xl font-bold text-indigo-800 text-center flex-1 mx-2">
+            {{ getBookTitle(allBooksData.tirmidhi) }}
+          </div>
+        </div>
+        <p class="text-gray-600 text-sm mb-4 text-center">{{ getBookAuthor(allBooksData.tirmidhi) }}</p>
+        <div class="flex justify-between items-center text-sm">
+          <span class="text-indigo-700 font-bold">{{ allBooksData.tirmidhi.totalHadiths }}
+            {{ currentLanguage === 'arabic' ? 'حديث' : 'Hadiths' }}
+          </span>
+          <span class="text-amber-600 font-bold">{{ allBooksData.tirmidhi.totalChapters }}
+            {{ currentLanguage === 'arabic' ? 'كتاب' : 'Chapters' }}
+          </span>
+        </div>
+      </div>
+      }
+
+
+      @if (allBooksData.nasai) {
+      <div [routerLink]="'/Nasai'"
+        class="bg-white/90 backdrop-blur-sm rounded-2xl shadow-lg p-6 transform transition-all duration-300 hover:scale-105 hover:shadow-xl animate-pop-in border border-pink-200">
+        <div class="flex items-center justify-between mb-4">
+          <div class="text-3xl text-pink-600">💫</div>
+          <div class="text-xl font-bold text-pink-800 text-center flex-1 mx-2">
+            {{ getBookTitle(allBooksData.nasai) }}
+          </div>
+        </div>
+        <p class="text-gray-600 text-sm mb-4 text-center">{{ getBookAuthor(allBooksData.nasai) }}</p>
+        <div class="flex justify-between items-center text-sm">
+          <span class="text-pink-700 font-bold">{{ allBooksData.nasai.totalHadiths }}
+            {{ currentLanguage === 'arabic' ? 'حديث' : 'Hadiths' }}
+          </span>
+          <span class="text-amber-600 font-bold">{{ allBooksData.nasai.totalChapters }}
+            {{ currentLanguage === 'arabic' ? 'كتاب' : 'Chapters' }}
+          </span>
+        </div>
+      </div>
+      }
+
+
+      @if (allBooksData.ibnMajah) {
+      <div [routerLink]="'/IbnMajah'"
+        class="bg-white/90 backdrop-blur-sm rounded-2xl shadow-lg p-6 transform transition-all duration-300 hover:scale-105 hover:shadow-xl animate-pop-in border border-red-200">
+        <div class="flex items-center justify-between mb-4">
+          <div class="text-3xl text-red-600">📚</div>
+          <div class="text-xl font-bold text-red-800 text-center flex-1 mx-2">
+            {{ getBookTitle(allBooksData.ibnMajah) }}
+          </div>
+        </div>
+        <p class="text-gray-600 text-sm mb-4 text-center">{{ getBookAuthor(allBooksData.ibnMajah) }}</p>
+        <div class="flex justify-between items-center text-sm">
+          <span class="text-red-700 font-bold">{{ allBooksData.ibnMajah.totalHadiths }}
+            {{ currentLanguage === 'arabic' ? 'حديث' : 'Hadiths' }}
+          </span>
+          <span class="text-amber-600 font-bold">{{ allBooksData.ibnMajah.totalChapters }}
+            {{ currentLanguage === 'arabic' ? 'كتاب' : 'Chapters' }}
+          </span>
+        </div>
+      </div>
+      }
+
+
+      @if (allBooksData.ibnHanbal) {
+      <div [routerLink]="'/IbnHanbal'"
+        class="bg-white/90 backdrop-blur-sm rounded-2xl shadow-lg p-6 transform transition-all duration-300 hover:scale-105 hover:shadow-xl animate-pop-in border border-emerald-200">
+        <div class="flex items-center justify-between mb-4">
+          <div class="text-3xl text-emerald-600">🕋</div>
+          <div class="text-xl font-bold text-emerald-800 text-center flex-1 mx-2">
+            {{ getBookTitle(allBooksData.ibnHanbal) }}
+          </div>
+        </div>
+        <p class="text-gray-600 text-sm mb-4 text-center">{{ getBookAuthor(allBooksData.ibnHanbal) }}</p>
+        <div class="flex justify-between items-center text-sm">
+          <span class="text-emerald-700 font-bold">{{ allBooksData.ibnHanbal.totalHadiths }}
+            {{ currentLanguage === 'arabic' ? 'حديث' : 'Hadiths' }}
+          </span>
+          <span class="text-amber-600 font-bold">{{ allBooksData.ibnHanbal.totalChapters }}
+            {{ currentLanguage === 'arabic' ? 'كتاب' : 'Chapters' }}
+          </span>
+        </div>
+      </div>
+      }
+
+
+      @if (allBooksData.malik) {
+      <div [routerLink]="'/Malik'"
+        class="bg-white/90 backdrop-blur-sm rounded-2xl shadow-lg p-6 transform transition-all duration-300 hover:scale-105 hover:shadow-xl animate-pop-in border border-amber-200">
+        <div class="flex items-center justify-between mb-4">
+          <div class="text-3xl text-amber-600">☪️</div>
+          <div class="text-xl font-bold text-amber-800 text-center flex-1 mx-2">
+            {{ getBookTitle(allBooksData.malik) }}
+          </div>
+        </div>
+        <p class="text-gray-600 text-sm mb-4 text-center">{{ getBookAuthor(allBooksData.malik) }}</p>
+        <div class="flex justify-between items-center text-sm">
+          <span class="text-amber-700 font-bold">{{ allBooksData.malik.totalHadiths }}
+            {{ currentLanguage === 'arabic' ? 'حديث' : 'Hadiths' }}
+          </span>
+          <span class="text-amber-600 font-bold">{{ allBooksData.malik.totalChapters }}
+            {{ currentLanguage === 'arabic' ? 'كتاب' : 'Chapters' }}
+          </span>
+        </div>
+      </div>
+      }
+
+
+      @if (allBooksData.darimi) {
+      <div [routerLink]="'/Darimi'"
+        class="bg-white/90 backdrop-blur-sm rounded-2xl shadow-lg p-6 transform transition-all duration-300 hover:scale-105 hover:shadow-xl animate-pop-in border border-cyan-200">
+        <div class="flex items-center justify-between mb-4">
+          <div class="text-3xl text-cyan-600">📿</div>
+          <div class="text-xl font-bold text-cyan-800 text-center flex-1 mx-2">
+            {{ getBookTitle(allBooksData.darimi) }}
+          </div>
+        </div>
+        <p class="text-gray-600 text-sm mb-4 text-center">{{ getBookAuthor(allBooksData.darimi) }}</p>
+        <div class="flex justify-between items-center text-sm">
+          <span class="text-cyan-700 font-bold">{{ allBooksData.darimi.totalHadiths }}
+            {{ currentLanguage === 'arabic' ? 'حديث' : 'Hadiths' }}
+          </span>
+          <span class="text-amber-600 font-bold">{{ allBooksData.darimi.totalChapters }}
+            {{ currentLanguage === 'arabic' ? 'كتاب' : 'Chapters' }}
+          </span>
+        </div>
+      </div>
+      }
+    </div>
+    }
+  </div>
+</div>
